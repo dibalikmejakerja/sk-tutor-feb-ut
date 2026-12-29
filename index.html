@@ -16,10 +16,12 @@
       --border: #e2e8f0;
       --primary: #0d5a52;
       --primary-hover: #08423c;
-      --accent: #b8892e;
+      --primary-soft: #effaf7;
+      --primary-line: #cfe8e2;
       --danger-bg: #fef2f2;
       --danger-border: #fecaca;
       --danger-text: #991b1b;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * { box-sizing: border-box; }
@@ -40,25 +42,24 @@
 
     .container {
       width: 100%;
-      max-width: 440px;
+      max-width: 420px;
     }
 
-    /* Header / Brand */
     .brand {
       text-align: center;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
     .brand img {
-      height: 54px;
+      height: 52px;
       width: auto;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       display: inline-block;
     }
     .badge {
       display: inline-block;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       padding: 4px 10px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 500;
       color: var(--muted);
       background: #f1f5f9;
@@ -66,63 +67,55 @@
       letter-spacing: 0.01em;
     }
     .brand h1 {
-      margin: 0 0 6px;
-      font-size: 22px;
+      margin: 0 0 4px;
+      font-size: 21px;
       font-weight: 700;
       letter-spacing: -0.02em;
-      color: var(--text);
     }
     .brand p {
       margin: 0;
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--muted);
-      line-height: 1.5;
     }
 
-    /* Card Form */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 24px;
-      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.03);
     }
 
-    .field {
-      margin-bottom: 16px;
-    }
+    .field { margin-bottom: 16px; }
     label {
       display: block;
       margin-bottom: 6px;
       font-size: 13px;
       font-weight: 500;
-      color: var(--text);
     }
     input {
       width: 100%;
       height: 44px;
       padding: 0 14px;
+      font: 14.5px inherit;
       font-family: inherit;
-      font-size: 14.5px;
       color: var(--text);
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 8px;
-      transition: border-color 0.15s, box-shadow 0.15s;
+      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
     }
-    input::placeholder {
-      color: #94a3b8;
-    }
+    input::placeholder { color: #94a3b8; }
     input:focus {
       outline: none;
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(13, 90, 82, 0.1);
+      box-shadow: 0 0 0 3px rgba(13, 90, 82, 0.12);
     }
 
     button {
       width: 100%;
       height: 44px;
-      margin-top: 6px;
+      margin-top: 4px;
       font-family: inherit;
       font-size: 14.5px;
       font-weight: 600;
@@ -135,15 +128,11 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: background 0.15s, transform 0.05s;
+      transition: background 0.2s var(--ease), transform 0.15s var(--ease), opacity 0.2s;
     }
-    button:hover { background: var(--primary-hover); }
-    button:active { transform: translateY(1px); }
-    button:disabled {
-      opacity: 0.7;
-      cursor: not-allowed;
-      transform: none;
-    }
+    button:hover:not(:disabled) { background: var(--primary-hover); }
+    button:active:not(:disabled) { transform: scale(0.985); }
+    button:disabled { opacity: 0.72; cursor: not-allowed; }
     button:disabled::before {
       content: "";
       width: 14px;
@@ -151,44 +140,61 @@
       border: 2px solid rgba(255, 255, 255, 0.35);
       border-top-color: #fff;
       border-radius: 50%;
-      animation: spin 0.7s linear infinite;
+      animation: spin 0.65s linear infinite;
     }
 
-    /* Output */
     #output {
       margin-top: 16px;
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
-    #output:empty {
-      margin-top: 0;
+    #output:empty { margin-top: 0; }
+
+    /* Skeleton loading state */
+    .skeleton {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      animation: slideUp 0.25s var(--ease);
     }
+    .sk-line {
+      height: 12px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.2s infinite;
+      margin-bottom: 12px;
+    }
+    .sk-line.short { width: 35%; height: 10px; margin-bottom: 6px; }
+    .sk-line.full { width: 90%; height: 14px; }
+    .sk-btn { height: 42px; width: 100%; border-radius: 8px; margin-top: 14px; margin-bottom: 0; }
 
     .result-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 20px;
-      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
-      animation: fadeIn 0.25s ease-out;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+      animation: slideUp 0.32s var(--ease);
     }
     .result-row {
-      padding: 10px 0;
+      padding: 9px 0;
       border-bottom: 1px solid #f1f5f9;
     }
     .result-row:first-child { padding-top: 0; }
     .result-row:last-of-type { border-bottom: none; }
     .lbl {
       display: block;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 500;
       color: var(--muted);
       margin-bottom: 2px;
     }
     .val {
       display: block;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 600;
       color: var(--text);
       word-break: break-word;
@@ -204,11 +210,11 @@
       font-size: 14px;
       font-weight: 600;
       color: var(--primary);
-      background: #effaf7;
-      border: 1px solid #cfe8e2;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-line);
       border-radius: 8px;
       text-decoration: none;
-      transition: background 0.15s, color 0.15s;
+      transition: all 0.2s var(--ease);
     }
     .btn-download:hover {
       background: var(--primary);
@@ -224,43 +230,47 @@
       background: var(--danger-bg);
       border: 1px solid var(--danger-border);
       border-radius: 10px;
-      animation: fadeIn 0.25s ease-out;
+      animation: slideUp 0.25s var(--ease);
     }
 
     footer {
-      margin-top: 28px;
+      margin-top: 24px;
       text-align: center;
-      font-size: 12.5px;
+      font-size: 12px;
       color: #94a3b8;
     }
 
     @keyframes spin { to { transform: rotate(360deg); } }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
+    @keyframes shimmer { to { background-position: -200% 0; } }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before { animation: none !important; transition: none !important; }
     }
   </style>
 </head>
 <body>
   <main class="container">
     <div class="brand">
-      <img src="https://www.ut.ac.id/wp-content/uploads/2015/11/logo-ut-small-transparent-300x226.png" alt="Logo Universitas Terbuka">
+      <img src="https://www.ut.ac.id/wp-content/uploads/2015/11/logo-ut-small-transparent-300x226.png" alt="Logo Universitas Terbuka" loading="eager">
       <div><span class="badge">Semester 2026/2027 Ganjil</span></div>
       <h1>Akses SK Tutor Tutorial Online</h1>
       <p>Fakultas Ekonomi dan Bisnis · Universitas Terbuka</p>
     </div>
 
-    <div class="card">
+    <form class="card" id="searchForm" novalidate>
       <div class="field">
         <label for="idInput">ID Tutor</label>
-        <input type="text" id="idInput" autocomplete="off" placeholder="Contoh: 03456789">
+        <input type="text" id="idInput" autocomplete="off" inputmode="numeric" placeholder="Contoh: 03456789" required>
       </div>
       <div class="field">
         <label for="pinInput">PIN (4 Angka Terakhir ID)</label>
-        <input type="password" id="pinInput" maxlength="4" inputmode="numeric" autocomplete="off" placeholder="••••" onkeypress="if(event.key==='Enter') cekId()">
+        <input type="password" id="pinInput" maxlength="4" inputmode="numeric" autocomplete="off" placeholder="••••" required>
       </div>
-      <button id="btnCek" onclick="cekId()">Buka Dokumen</button>
-    </div>
+      <button type="submit" id="btnCek">Buka Dokumen</button>
+    </form>
 
     <div id="output" aria-live="polite"></div>
 
@@ -269,54 +279,92 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyHSD8bEOt0MXh30Uo9lG0WMHhwcljAyDaoJqdgFEdqoRypUiRXguDXc5XcHj9V8X2Q/exec';
+    const form = document.getElementById('searchForm');
+    const idInput = document.getElementById('idInput');
+    const pinInput = document.getElementById('pinInput');
+    const btn = document.getElementById('btnCek');
+    const output = document.getElementById('output');
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, function(m) {
-        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
-      });
+    const escapeHtml = (str) => String(str).replace(/[&<>"']/g, (m) => (
+      { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]
+    ));
+
+    // Hanya izinkan angka pada input PIN agar lebih rapi
+    pinInput.addEventListener('input', () => {
+      pinInput.value = pinInput.value.replace(/\D/g, '').slice(0, 4);
+    });
+
+    function showSkeleton() {
+      output.innerHTML =
+        '<div class="skeleton" aria-hidden="true">' +
+          '<div class="sk-line short"></div><div class="sk-line full"></div>' +
+          '<div class="sk-line short"></div><div class="sk-line full"></div>' +
+          '<div class="sk-line sk-btn"></div>' +
+        '</div>';
     }
 
-    async function cekId() {
-      var id = document.getElementById('idInput').value.trim();
-      var pin = document.getElementById('pinInput').value.trim();
-      var btn = document.getElementById('btnCek');
-      var output = document.getElementById('output');
+    function showError(msg) {
+      output.innerHTML = `<div class="error-box">${escapeHtml(msg)}</div>`;
+    }
+
+    let activeController = null;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const id = idInput.value.trim();
+      const pin = pinInput.value.trim();
 
       if (!id || !pin) {
-        output.innerHTML = '<div class="error-box">Harap isi ID Tutor dan PIN (4 angka terakhir ID) Anda.</div>';
+        showError('Harap isi ID Tutor dan PIN (4 angka terakhir ID) Anda.');
+        return;
+      }
+      if (pin.length !== 4) {
+        showError('PIN harus terdiri dari 4 angka terakhir ID Tutor Anda.');
+        pinInput.focus();
         return;
       }
 
+      if (activeController) activeController.abort();
+      activeController = new AbortController();
+      const timeoutId = setTimeout(() => activeController.abort(), 15000);
+
       btn.disabled = true;
-      btn.innerText = 'Memeriksa...';
-      output.innerHTML = '';
+      btn.textContent = 'Memeriksa...';
+      showSkeleton();
 
       try {
-        var params = new URLSearchParams({ action: 'cari', id: id, pin: pin });
-        var response = await fetch(API_URL + '?' + params.toString());
-        var res = await response.json();
+        const params = new URLSearchParams({ action: 'cari', id, pin });
+        const response = await fetch(`${API_URL}?${params.toString()}`, {
+          signal: activeController.signal
+        });
+        const res = await response.json();
 
         if (res.status === 'sukses') {
-          var html = '';
-          res.data.forEach(function(item) {
-            html += '<div class="result-card">';
-            html += '<div class="result-row"><span class="lbl">Nama Tutor</span><span class="val">' + escapeHtml(item.nama) + '</span></div>';
-            html += '<div class="result-row"><span class="lbl">Nomor Surat</span><span class="val">' + escapeHtml(item.nomorSurat) + '</span></div>';
-            html += '<div class="result-row"><span class="lbl">Kategori</span><span class="val">' + escapeHtml(item.kategori) + '</span></div>';
-            html += '<a class="btn-download" href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer">Buka / Unduh Dokumen</a>';
-            html += '</div>';
-          });
-          output.innerHTML = html;
+          output.innerHTML = res.data.map((item) => `
+            <div class="result-card">
+              <div class="result-row"><span class="lbl">Nama Tutor</span><span class="val">${escapeHtml(item.nama)}</span></div>
+              <div class="result-row"><span class="lbl">Nomor Surat</span><span class="val">${escapeHtml(item.nomorSurat)}</span></div>
+              <div class="result-row"><span class="lbl">Kategori</span><span class="val">${escapeHtml(item.kategori)}</span></div>
+              <a class="btn-download" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">Buka / Unduh Dokumen</a>
+            </div>
+          `).join('');
         } else {
-          output.innerHTML = '<div class="error-box">' + escapeHtml(res.pesan) + '</div>';
+          showError(res.pesan);
         }
       } catch (err) {
-        output.innerHTML = '<div class="error-box">Gagal terhubung ke server. Silakan coba beberapa saat lagi.</div>';
+        if (err.name === 'AbortError') {
+          showError('Koneksi terlalu lama (timeout). Silakan coba lagi.');
+        } else {
+          showError('Gagal terhubung ke server. Periksa koneksi internet Anda.');
+        }
       } finally {
+        clearTimeout(timeoutId);
+        activeController = null;
         btn.disabled = false;
-        btn.innerText = 'Buka Dokumen';
+        btn.textContent = 'Buka Dokumen';
       }
-    }
+    });
   </script>
 </body>
 </html>
